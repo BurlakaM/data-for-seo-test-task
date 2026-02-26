@@ -1,0 +1,21 @@
+import './bootstrap';
+import $ from 'jquery';
+$('select[name="language_code"]').on('change', function() {
+    var language_code = $(this).val();
+    $.ajax({
+        url: '/locations/' + language_code,
+        type: 'GET',
+        success: function(response) {
+            let result = response.tasks[0].result;
+            $('select[name="location_code"]').empty();
+            if(result) {
+                for (var i = 0; i < 10; i++) {
+                    var location = response.tasks[0].result[i];
+                    $('select[name="location_code"]').append('<option value="' + location.location_code + '">' + location.location_name + '</option>');
+                }
+            } else {
+                $('select[name="location_code"]').append('<option value="">Please fill the language first</option>');
+            }
+        }
+    })
+})
